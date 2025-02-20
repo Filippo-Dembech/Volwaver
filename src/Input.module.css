@@ -1,0 +1,31 @@
+.input {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.input::-webkit-outer-spin-button,
+.input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input {
+    background-color: rgba(255, 255, 255, 0.3);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    color: whitesmoke;
+    transition: transform 0.3s;
+}
+
+.input::placeholder {
+    color: whitesmoke;
+    opacity: 0.8;
+}
+
+.input:focus,
+.input:active {
+    outline: none;
+    transform: scale(1.1);
+}
