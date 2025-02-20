@@ -1,9 +1,10 @@
-import styles from "./style.module.css";
+import styles from "../style.module.css";
 import { FaStop } from "react-icons/fa";
 
 export default function StopButton({ waveSetter }) {
     return (
         <button
+            className={styles.button}
             onClick={() => {
                 fetch("http://localhost:8080/stopWave", {
                     method: "POST",

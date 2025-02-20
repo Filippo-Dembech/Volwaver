@@ -1,4 +1,4 @@
-import styles from "./styles.module.css";
+import styles from "../style.module.css";
 import { FaPlay } from "react-icons/fa";
 import { useState } from "react";
 
@@ -7,6 +7,7 @@ export default function StartButton({ immediateData, stepData, waveSetter }) {
 
     return (
         <button
+            className={styles.button}
             disabled={isWaveRequestPending}
             onClick={() => {
                 setIsWaveRequestPending(true);

@@ -2,11 +2,9 @@ import { useState } from "react";
 import styles from "./App.module.css";
 import Input from "./components/Input/Component";
 import Logo from "./components/Logo/Component";
-import { FaPlay } from "react-icons/fa";
-import { FaStop } from "react-icons/fa";
 import BackgroundWave from "./components/BackgoundWave/BackgroundWave";
-import StartButton from "./components/StartButton/Component";
-import StopButton from "./components/StopButton/Component";
+import StartButton from "./components/Buttons/StartButton/Component";
+import StopButton from "./components/Buttons/StopButton/Component";
 
 function App() {
     const [min, setMin] = useState(0);
@@ -14,7 +12,6 @@ function App() {
     const [stepTime, setStepTime] = useState(1);
     const [step, setStep] = useState(5);
     const [isWaving, setIsWaving] = useState(false);
-    const [isWaveRequestPending, setIsWaveRequestPending] = useState(false);
     const [isImmediate, setIsImmediate] = useState(false);
     const [interval, setInterval] = useState(1);
 
