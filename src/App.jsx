@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./App.module.css";
 import Input from "./components/Input/Component";
 import Logo from "./components/Logo/Component";
+import Checkbox from "./components/Checkbox/Component";
 import BackgroundWave from "./components/BackgoundWave/BackgroundWave";
 import StartButton from "./components/Buttons/StartButton/Component";
 import StopButton from "./components/Buttons/StopButton/Component";
@@ -51,15 +52,11 @@ function App() {
                 </div>
 
                 <div className={styles.triggers}>
-                    <div className={styles.immediate}>
-                        <label htmlFor="immediate">Immediate</label>
-                        <input
-                            checked={isImmediate}
-                            onChange={() => setIsImmediate((curr) => !curr)}
-                            type="checkbox"
-                            id="immediate"
-                        />
-                    </div>
+                    <Checkbox
+                        label="Immediate"
+                        toggler={setIsImmediate}
+                        checkedIf={isImmediate}
+                    />
                     {isWaving ? (
                         <StopButton waveSetter={setIsWaving} />
                     ) : isImmediate ? (
