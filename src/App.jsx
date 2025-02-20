@@ -6,6 +6,7 @@ import { FaPlay } from "react-icons/fa";
 import { FaStop } from "react-icons/fa";
 import BackgroundWave from "./components/BackgoundWave/BackgroundWave";
 import StartButton from "./components/StartButton/Component";
+import StopButton from "./components/StopButton/Component";
 
 function App() {
     const [min, setMin] = useState(0);
@@ -63,27 +64,17 @@ function App() {
                         />
                     </div>
                     {isWaving ? (
-                        <button
-                            onClick={() => {
-                                fetch("http://localhost:8080/stopWave", {
-                                    method: "POST",
-                                })
-                                    .catch((err) =>
-                                        console.error(
-                                            "can't reach server to delete wave."
-                                        )
-                                    )
-                                    .finally(() => {
-                                        setIsWaving(false);
-                                    });
-                            }}
-                        >
-                            Stop Wave <FaStop />
-                        </button>
+                        <StopButton waveSetter={setIsWaving} />
+                    ) : isImmediate ? (
+                        <StartButton
+                            immediateData={{ min, max, interval }}
+                            waveSetter={setIsWaving}
+                        />
                     ) : (
-                        isImmediate
-                            ? <StartButton immediateData={{ min, max, interval }} waveSetter={setIsWaving}/>
-                            : <StartButton stepData={{ min, max, stepTime, step }} waveSetter={setIsWaving}/>
+                        <StartButton
+                            stepData={{ min, max, stepTime, step }}
+                            waveSetter={setIsWaving}
+                        />
                     )}
                 </div>
             </div>
