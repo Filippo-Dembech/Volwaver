@@ -9,7 +9,7 @@ let controller = null;
 
 const app = express().use(cors());
 
-app.post("/wave", jsonParser, (req, res) => {
+app.post("/startWave", jsonParser, (req, res) => {
 
     if (controller) controller.stopWave();
 
@@ -26,7 +26,7 @@ app.post("/wave", jsonParser, (req, res) => {
 
 })
 
-app.post("/intervalWave", jsonParser, (req, res) => {
+app.post("/startImmediateWave", jsonParser, (req, res) => {
     console.log("intervalWave post...");
     if (controller) controller.stopWave();
 

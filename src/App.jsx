@@ -84,7 +84,7 @@ function App() {
                             disabled={isWaveRequestPending}
                             onClick={() => {
                                 setIsWaveRequestPending(true);
-                                fetch(isImmediate ? "http://localhost:8080/intervalWave" : "http://localhost:8080/wave", {
+                                fetch(isImmediate ? "http://localhost:8080/startImmediateWave" : "http://localhost:8080/startWave", {
                                     method: "POST",
                                     headers: {
                                         Accept: "application/json",
