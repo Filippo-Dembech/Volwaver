@@ -20,14 +20,32 @@ app.post("/wave", jsonParser, (req, res) => {
     controller = new VolumeController({ min, max })
 
     const stepTime = stepTimeInSeconds * 1000;
-    controller.wave({ stepTime, step})
-    
+    controller.wave({ stepTime, step })
+
     res.sendStatus(200);
+
+})
+
+app.post("/intervalWave", jsonParser, (req, res) => {
+    console.log("intervalWave post...");
+    if (controller) controller.stopWave();
+
+    const { min, max, interval } = req.body;
+
+    console.log(`Immediate waving starts :: range (${min}, ${max}), interval=${interval}`)
+
+    controller = new VolumeController({ min, max })
+
+    controller.intervalWave(interval * 1000); // convert seconds in milliseconds
+
+    res.sendStatus(200);
+
 })
 
 app.post("/stopWave", jsonParser, (req, res) => {
     console.log("Waving has been stopped.")
     controller.stopWave();
+    res.sendStatus(200);
 })
 
 

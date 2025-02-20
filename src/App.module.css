@@ -16,8 +16,20 @@
     justify-content: center;
 }
 
+.form {
+    text-align: center;
+    padding: 50px;
+    border-radius: 20px;
+    /* box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset; */
+    /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 30px 90px;
+    position: relative;
+    z-index: 2;
+    background-color: #a134eb;
+}
+
 .header {
-    color: rgba(0, 0, 0, 0.65);
+    color: #46008b;
     font-family: "Quicksand";
 }
 
@@ -29,21 +41,44 @@
     margin: 20px 0;
 }
 
-.buttons {
+.triggers {
     display: flex;
-    gap: 40px;
+    align-items: center;
 }
 
-.buttons button {
+.triggers .immediate {
+    display: flex;
+    align-items: flex-end;
+    flex: 2;
+    color: rgba(240, 240, 240, 0.8);
+}
+
+.triggers input[type="checkbox"] {
+    margin-left: 10px;
+    transform: scale(1.4);
+    accent-color: #8400db;
+}
+
+.triggers button {
+    flex: 3;
     padding: 10px 20px;
     background-color: rgba(240, 240, 240, 0.8);
     transition: background-color 0.3s;
     border-radius: 20px;
     border: none;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: 10px;
+    color: #46008b;
 }
 
-.buttons button:hover,
-.buttons button:focus,
-.buttons button:active {
+.triggers button:hover,
+.triggers button:focus,
+.triggers button:active {
     background-color: whitesmoke;
+}
+
+.triggers button svg {
+    color: #46008b;
 }
