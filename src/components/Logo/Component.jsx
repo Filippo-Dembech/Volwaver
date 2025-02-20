@@ -1,5 +1,5 @@
 import logo from './volwave-icon.ico';
-import styles from './Logo.module.css';
+import styles from './style.module.css';
 
 export default function Logo() {
     return (

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import styles from "./App.module.css";
-import Input from "./Input";
-import Logo from "./Logo";
+import Input from "./components/Input/Component";
+import Logo from "./components/Logo/Component";
 import { FaPlay } from "react-icons/fa";
 import { FaStop } from "react-icons/fa";
-import BackgroundWave from "./BackgroundWave";
+import BackgroundWave from "./components/BackgoundWave/BackgroundWave";
+import StartButton from "./components/StartButton/Component";
 
 function App() {
     const [min, setMin] = useState(0);
@@ -80,42 +81,9 @@ function App() {
                             Stop Wave <FaStop />
                         </button>
                     ) : (
-                        <button
-                            disabled={isWaveRequestPending}
-                            onClick={() => {
-                                setIsWaveRequestPending(true);
-                                fetch(isImmediate ? "http://localhost:8080/startImmediateWave" : "http://localhost:8080/startWave", {
-                                    method: "POST",
-                                    headers: {
-                                        Accept: "application/json",
-                                        "Content-Type": "application/json",
-                                    },
-                                    body: JSON.stringify(isImmediate ? {
-                                        max,
-                                        min,
-                                        interval
-                                    } :{
-                                        max,
-                                        min,
-                                        stepTime,
-                                        step,
-                                    }),
-                                })
-                                    .then(() => {
-                                        setIsWaving(true);
-                                    })
-                                    .catch((err) =>
-                                        console.error(
-                                            "can't reach server to post wave."
-                                        )
-                                    )
-                                    .finally(() => {
-                                        setIsWaveRequestPending(false);
-                                    });
-                            }}
-                        >
-                            Start Wave <FaPlay />
-                        </button>
+                        isImmediate
+                            ? <StartButton immediateData={{ min, max, interval }} waveSetter={setIsWaving}/>
+                            : <StartButton stepData={{ min, max, stepTime, step }} waveSetter={setIsWaving}/>
                     )}
                 </div>
             </div>
