@@ -8,7 +8,7 @@ export default function Logo() {
                 src={logo}
                 alt=""
             />
-            <span>VOLWAVE</span>
+            <span>VOLWAVER</span>
         </div>
     );
 }
