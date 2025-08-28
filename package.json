@@ -1,7 +1,14 @@
 {
   "name": "valwaver",
-  "version": "0.1.0",
+  "version": "0.0.0",
+  "author": "Filippo Dembech",
   "private": true,
+  "license": "MIT",
+  "description": "Automatically modulate your computer’s volume in waves or instant jumps to prevent auditory habituation and keep background audio dynamic.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Filippo-Dembech/Volwaver.git"
+  },
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
